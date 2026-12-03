@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A quin contenidor va? · Guia de reciclatge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="capcalera">
+    <h1>A quin contenidor va?</h1>
+    <p>Escriu un objecte i t'indiquem on has de llençar-lo.</p>
+  </header>
+
+  <main class="contingut">
+    <form id="formulari-cerca" class="cerca" novalidate>
+      <label for="objecte">Quin objecte vols llençar?</label>
+      <div class="fila-cerca">
+        <input type="text" id="objecte" list="suggeriments"  placeholder="Per exemple: ampolla de vidre">
+        <button type="submit">Cerca</button>
+      </div>
+      <datalist id="suggeriments"></datalist>
+    </form>
+
+    <p id="estat" class="estat" role="status">Carregant dades…</p>
+
+    <!-- Només es mostra si el navegador no deixa llegir residus.csv directament -->
+    <div id="carrega-manual" class="carrega-manual" hidden>
+      <label for="fitxer-csv">Selecciona el fitxer <code>residus.csv</code>:</label>
+      <input type="file" id="fitxer-csv" accept=".csv,text/csv">
+    </div>
+
+    <section id="resultats" class="resultats"></section>
+  </main>
+
+  <footer class="peu">
+    <p>Projecte PAI  Dades del fitxer <code>residus.csv</code></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

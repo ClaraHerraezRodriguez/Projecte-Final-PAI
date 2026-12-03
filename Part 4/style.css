@@ -1,0 +1,117 @@
+/* ===== Colors: un per cada contenidor ===== */
+:root {
+  --fons: #f4f6f5;
+  --text: #1f2933;
+  --vora: #cbd2d9;
+  --accent: #15803d;
+
+  --c-gris: #4b5563;
+  --c-groc: #facc15;
+  --c-blau: #1d4ed8;
+  --c-verd: #15803d;
+  --c-marro: #7c4a1e;
+  --c-deixalleria: #1f2937;
+  --c-roba: #7c3aed;
+  --c-farmacia: #0f766e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fons);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.capcalera {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: var(--accent);
+  color: white;
+}
+
+.capcalera h1 { margin: 0 0 0.25rem; }
+.capcalera p { margin: 0; }
+
+.contingut {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ===== Cercador ===== */
+.cerca label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+}
+
+.fila-cerca { display: flex; gap: 0.5rem; }
+
+.fila-cerca input {
+  flex: 1;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 2px solid var(--vora);
+  border-radius: 0.4rem;
+}
+
+.fila-cerca button {
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.fila-cerca button:hover { filter: brightness(0.9); }
+
+.estat { color: #52606d; font-size: 0.9rem; }
+.carrega-manual { margin: 1rem 0; padding: 1rem; background: #fff7e0; border-left: 5px solid var(--c-groc); }
+
+/* ===== Resultats ===== */
+.resultats { margin-top: 1rem; }
+
+.resultats h2 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+
+.targeta {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border: 1px solid var(--vora);
+  border-radius: 0.5rem;
+}
+
+.targeta .nom-objecte { margin: 0 0 0.5rem; font-weight: bold; font-size: 1.1rem; }
+.targeta .nota { margin: 0.5rem 0 0; color: #52606d; font-size: 0.9rem; }
+
+/* Etiqueta del contenidor */
+.insignia {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 2rem;
+  font-weight: bold;
+  color: white;
+}
+
+.insignia.gris { background: var(--c-gris); }
+.insignia.groc { background: var(--c-groc); color: #1f2933; }
+.insignia.blau { background: var(--c-blau); }
+.insignia.verd { background: var(--c-verd); }
+.insignia.marro { background: var(--c-marro); }
+.insignia.deixalleria { background: var(--c-deixalleria); }
+.insignia.roba { background: var(--c-roba); }
+.insignia.farmacia { background: var(--c-farmacia); }
+
+.no-trobat { padding: 1rem; background: #fdeceb; border-left: 5px solid #b3261e; }
+
+.peu { padding: 1rem; text-align: center; color: #52606d; font-size: 0.85rem; }
+
+@media (max-width: 480px) {
+  .fila-cerca { flex-direction: column; }
+}
