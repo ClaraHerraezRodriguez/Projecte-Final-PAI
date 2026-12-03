@@ -12,7 +12,7 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 | *Míriam Gómez Casado* | *1797987* |
 
 
-- Web WordPress.com: *pendent*
+- Web WordPress.com: *https://onhohedellencar.wordpress.com/*
 
 ## Estat general del projecte
 
@@ -20,7 +20,7 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 |---|---|---|
 | 1 | Formulari i validacions amb JavaScript | En progrés |
 | 2 | Anàlisi de dades obertes d'accidents de Barcelona | En progrés (2.1 i 2.2 fets) |
-| 3 | Web amb WordPress.com | *pendent* |
+| 3 | Web amb WordPress.com | En progrés |
 | 4 | Web amb HTML, CSS i JavaScript | *pendent* |
 
 ---
