@@ -104,8 +104,66 @@ Els dos exercicis calculen el resultat a partir de les dades carregades, sense e
 
 ---
 
-## Parts 3 
+## Part 3 
 
-*pendents*
-## Parts 4
+### Enllaç
+
+- Web WordPress.com: <https://onhohedellencar.wordpress.com/>
+
+### Què funciona
+
+- Hem creat el **domini** de la web a WordPress.com.
+
+### Què queda pendent
+
+- Avançar en la **creació de la web**: triar el tema, crear les pàgines i el menú, i publicar el contingut.
+- Revisar el disseny i l'accessibilitat un cop hi hagi contingut.
+
+
+## Part 4
+
+### Descripció de la web
+
+Hem creat una guia de reciclatge anomenada **«A quin contenidor va?»**. L'usuari escriu el nom d'un objecte (per exemple, «ampolla de vidre») i la web li indica a quin contenidor ha de llençar-lo, amb una nota aclaridora quan cal.
+
+Fitxers de la web:
+
+- `index.html`: estructura de la pàgina.
+- `style.css`: estils.
+- `script.js`: lògica de la cerca.
+- `residus.csv`: base de dades d'objectes, amb les columnes `objecte`, `contenidor`, `nota` i `sinonims`.
+
+### Què funciona
+
+- **Estructura (HTML):** capçalera, formulari de cerca amb `label` associada al camp, botó «Cerca», missatge d'estat (`role="status"`), zona de resultats i peu de pàgina.
+- **Suggeriments:** el camp de text té una llista de suggeriments (`datalist`) amb tots els objectes del CSV.
+- **Lectura del CSV:** `llegeixCSV()` converteix el text del fitxer en files i camps, i respecta els camps entre cometes que contenen comes (per exemple, `"desodorant, escuma, laca"`).
+- **Cerca tolerant:** `normalitza()` passa el text a minúscules, treu els accents i unifica els apòstrofs, de manera que la cerca no depèn de com s'escrigui. També es poden fer servir els **sinònims** de la columna `sinonims`.
+- **Resultats en dos grups:** `cercaObjecte()` separa les coincidències **exactes** (nom o sinònim) de les **semblants** (el text és dins del nom o al revés). Es mostren com a molt 10 exactes i 8 semblants.
+- **Targetes de resultat:** cada objecte es mostra amb el seu nom, una insígnia amb el color del contenidor (gris, groc, blau, verd, marró, deixalleria, roba o farmàcia) i la nota, si en té.
+- **Missatges per a l'usuari:** avisos quan el camp està buit, quan encara no hi ha dades carregades i quan no es troba cap resultat (en aquest cas suggereix consultar la deixalleria).
+- **Càrrega del CSV:** `carregaCSV()` llegeix `residus.csv` automàticament amb `fetch`. Si falla, apareix un selector perquè l'usuari triï el fitxer a mà (`FileReader`).
+- **Estils (CSS):** variables de color per a cada contenidor, targetes, insígnies i disseny adaptable a mòbil (`@media (max-width: 480px)`).
+
+### Funcions JavaScript principals
+
+| Funció | Què fa |
+|---|---|
+| `llegeixCSV(text)` | Converteix el text del CSV en un array de files, respectant les cometes. |
+| `normalitza(text)` | Passa a minúscules, treu accents i unifica apòstrofs per comparar textos. |
+| `creaLlistaResidus(files)` | Crea la llista d'objectes amb nom, contenidor, nota i claus de cerca (nom i sinònims). |
+| `cercaObjecte(consulta)` | Retorna les coincidències exactes i les semblants. |
+| `creaTargeta(residu)` | Crea l'element HTML d'un resultat. |
+| `mostraGrup(titol, llista, maxim)` | Mostra un grup de resultats amb el seu títol. |
+| `mostraResultats()` | Gestiona la cerca i els missatges per a l'usuari. |
+| `ompleSuggeriments()` | Omple el `datalist` amb els noms dels objectes. |
+| `dadesCarregades(text)` | Guarda les dades llegides i actualitza l'estat. |
+| `carregaCSV()` | Carrega `residus.csv` automàticament o activa la càrrega manual. |
+
+### Què queda pendent
+
+- **Integrar el CSV dins de la web**, perquè no s'hagi de carregar cada vegada ni calgui el selector manual.
+- Revisar i netejar les dades del CSV (duplicats, noms repetits o inconsistències entre files).
+- Millorar els estils CSS i revisar l'accessibilitat.
+- Fer proves finals de la cerca amb diferents objectes, sinònims i escriptures.
 
