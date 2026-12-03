@@ -8,11 +8,11 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 
 | Nom i cognoms | NIU |
 |---|---|
-| *[Clara Herraez Rodríguez]* | *[1790123]* |
-| *[Míriam Gómez Casado]* | *[1797987]* |
+| *Clara Herraez Rodríguez* | *1790123* |
+| *Míriam Gómez Casado* | *1797987* |
 
 
-- Web WordPress.com: *[URL del lloc]*
+- Web WordPress.com: *pendent*
 
 ## Estat general del projecte
 
@@ -20,12 +20,12 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 |---|---|---|
 | 1 | Formulari i validacions amb JavaScript | En progrés |
 | 2 | Anàlisi de dades obertes d'accidents de Barcelona | En progrés (2.1 i 2.2 fets) |
-| 3 | Web amb WordPress.com | *[pendent]* |
-| 4 | Web amb HTML, CSS i JavaScript | *[pendent]* |
+| 3 | Web amb WordPress.com | *pendent* |
+| 4 | Web amb HTML, CSS i JavaScript | *pendent* |
 
 ---
 
-## Part 1 · Formulari i validacions
+## Part 1  Formulari i validacions
 
 ### Fitxers
 
@@ -46,7 +46,7 @@ Part 1/
 - **Correu electrònic:** `validaEmail()` comprova que hi hagi una sola `@`, text abans de l'arrova i com a mínim un punt després.
 - **Validació progressiva i bloqueig de camp:** els camps es validen mentre s'escriu i en sortir-ne. Si un camp és incorrecte, el focus hi torna i no es pot avançar fins que es corregeix.
 - **Botó d'enviar (provisional):** comprova els camps que ja tenen validador i mostra un quadre amb els camps correctes i els incorrectes, a més de la consola.
-- **Sense expressions regulars:** totes les validacions es fan amb `split`, `length`, bucles i comparacions de caràcters.
+
 
 ### Funcions JavaScript principals
 
@@ -71,7 +71,7 @@ Part 1/
 
 ---
 
-## Part 2 · Anàlisi de dades obertes
+## Part 2  Anàlisi de dades obertes
 
 ### Origen del codi de partida
 
@@ -113,6 +113,6 @@ Els dos exercicis calculen el resultat a partir de les dades carregades, sense e
 
 ## Parts 3 i 4
 
-*[Pendent d'omplir: URL de WordPress.com, temàtica escollida, estat de cada part i ubicació dels fitxers de la part 4.]*
+*pendents*
 
 
