@@ -27,15 +27,8 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 
 ## Part 1  Formulari i validacions
 
-### Fitxers
 
 
-```
-Part 1/
-├── Part1.html
-├── Part1.css
-└── Part1.js
-```
 
 ### Què funciona
 
@@ -111,8 +104,8 @@ Els dos exercicis calculen el resultat a partir de les dades carregades, sense e
 
 ---
 
-## Parts 3 i 4
+## Parts 3 
 
 *pendents*
-
+## Parts 4
 
