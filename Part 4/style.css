@@ -1,4 +1,4 @@
-/* ===== Colors: un per cada contenidor ===== */
+
 :root {
   --fons: #f4f6f5;
   --text: #1f2933;
@@ -41,7 +41,7 @@ body {
   padding: 1.5rem 1rem;
 }
 
-/* ===== Cercador ===== */
+
 .cerca label {
   display: block;
   margin-bottom: 0.4rem;
@@ -74,7 +74,7 @@ body {
 .estat { color: #52606d; font-size: 0.9rem; }
 .carrega-manual { margin: 1rem 0; padding: 1rem; background: #fff7e0; border-left: 5px solid var(--c-groc); }
 
-/* ===== Resultats ===== */
+
 .resultats { margin-top: 1rem; }
 
 .resultats h2 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
@@ -90,7 +90,7 @@ body {
 .targeta .nom-objecte { margin: 0 0 0.5rem; font-weight: bold; font-size: 1.1rem; }
 .targeta .nota { margin: 0.5rem 0 0; color: #52606d; font-size: 0.9rem; }
 
-/* Etiqueta del contenidor */
+
 .insignia {
   display: inline-block;
   padding: 0.35rem 0.8rem;
