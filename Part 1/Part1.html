@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="styleSheet" href="../Part 1/Part1.css">
+</head>
+<body>
+    
+  <main class="targeta">
+    <h1>Crea el teu compte</h1>
+    <p class="intro">Omple tots els camps.</p>
+
+    
+    <form id="formulari" novalidate>
+
+      <div class="camp">
+        <label for="nom">Nom i cognoms</label>
+        <input type="text" id="nom" name="nom" autocomplete="name">
+        <p class="error" id="error-nom"></p>
+      </div>
+
+      <div class="camp">
+        <label for="edat">Rang d'edat</label>
+        <select id="edat" name="edat">
+          <option value="">Selecciona una opció</option>
+          <option value="0-17">0–17</option>
+          <option value="18-25">18–25</option>
+          <option value="26-40">26–40</option>
+          <option value="41-55">41–55</option>
+          <option value="56-65">56–65</option>
+          <option value="65+">Més de 65</option>
+        </select>
+        <p class="error" id="error-edat"></p>
+      </div>
+
+      <div class="camp">
+        <label for="cp">Codi postal</label>
+        <input type="text" id="cp" name="cp" inputmode="numeric" maxlength="10">
+        <p class="error" id="error-cp" aria-live="polite"></p>
+      </div>
+
+      <div class="camp">
+        <label for="email">Correu electrònic</label>
+        <input type="text" id="email" name="email">
+        <p class="error" id="error-email"></p>
+      </div>
+
+      <div class="camp">
+        <label for="pass">Contrasenya</label>
+        <div class="fila-clau">
+          <input type="password" id="pass" name="pass">
+          <button type="button" class="mostra" data-target="pass" >Mostra</button>
+        </div>
+
+        <p class="ajuda" id="ajuda-pass">Mínim 8 caràcters, amb una majúscula, una minúscula, dos dígits i un signe especial (! @ # $ % &amp; ?).</p>
+        <p class="error" id="error-pass"></p>
+
+      </div>
+
+      <div class="camp">
+        <label for="confirma">Confirma la contrasenya</label>
+        <div class="fila-clau">
+          <input type="password" id="confirma" name="confirma">
+          <button type="button" class="mostra" data-target="confirma">Mostra</button>
+        </div>
+        <p class="error" id="error-confirma"></p>
+      </div>
+
+      <div class="camp camp-check">
+        <input type="checkbox" id="privacitat" name="privacitat">
+        <label for="privacitat">He llegit i accepto la política de privacitat.</label>
+        <p class="error" id="error-privacitat"></p>
+      </div>
+
+      <div class="botons">
+        <button type="submit" id="btn-enviar" class="primari">Crea el compte</button>
+        <button type="reset" id="btn-esborrar" class="secundari">Esborra-ho tot</button>
+      </div>
+    </form>
+
+    <section id="resum" class="resum" hidden>
+      <h2>Compte creat correctament</h2>
+      <p>Aquestes són les dades que has introduït:</p>
+      <dl id="llista-resum"></dl>
+    </section>
+
+    <section id="comprovacio" class="resum" hidden>
+        <h2 id="titol-comprovacio"></h2>
+        <ul id="llista-comprovacio"></ul>
+    </section>
+
+  </main>
+
+  <script src="../Part 1/Part1.js"></script>
+
+
+</body>
+</html>
