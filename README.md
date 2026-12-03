@@ -12,7 +12,7 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 | *Míriam Gómez Casado* | *1797987* |
 
 
-- Web WordPress.com: *pendent*
+- Web WordPress.com: *https://onhohedellencar.wordpress.com/*
 
 ## Estat general del projecte
 
