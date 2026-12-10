@@ -201,14 +201,149 @@ function validaEmail() {
 VALIDADORS.email = validaEmail;
 connectaCamp("email", "input");
 
+// CONTRASENYA
+
+let signesEspecials = ["!", "@", "#", "$", "%", "&", "?"];
+
+function esMajuscula(c) {
+  return c >= "A" && c <= "Z" || "ÀÈÉÍÒÓÚÇ".indexOf(c) !== -1;
+}
+
+function esMinuscula(c) {
+  return c >= "a" && c <= "z" || "àèéíòóúç·".indexOf(c) !== -1;
+}
+
+function esSigneEspecial(c) {
+  for (let i = 0; i < signesEspecials.length; i++) {
+    if (c === signesEspecials[i]) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function validaContrasenya() {
+  let valor = document.getElementById("pass").value;
+
+  if (valor.length < 8) {
+    return "La contrasenya ha de tenir com a mínim 8 caràcters.";
+  }
+
+  let teMajuscula = false;
+  let teMinuscula = false;
+  let numDigits = 0;
+  let teEspecial = false;
+
+  for (let i = 0; i < valor.length; i++) {
+    let c = valor[i];
+    if (esMajuscula(c)) teMajuscula = true;
+    if (esMinuscula(c)) teMinuscula = true;
+    if (esDigit(c)) numDigits++;
+    if (esSigneEspecial(c)) teEspecial = true;
+  }
+
+  if (!teMajuscula) return "Falta almenys una lletra majúscula.";
+  if (!teMinuscula) return "Falta almenys una lletra minúscula.";
+  if (numDigits < 2) return "Calen com a mínim dos dígits (0-9).";
+  if (!teEspecial) return "Falta almenys un signe especial (! @ # $ % & ?).";
+
+  return "";
+}
+
+VALIDADORS.pass = validaContrasenya;
+connectaCamp("pass", "input");
+
+// CONFIRMA LA CONTRASENYA
+
+function validaConfirma() {
+  let pass = document.getElementById("pass").value;
+  let confirma = document.getElementById("confirma").value;
+
+  if (confirma === "") {
+    return "Confirma la contrasenya.";
+  }
+  if (pass !== confirma) {
+    return "Les contrasenyes no coincideixen.";
+  }
+
+  return "";
+}
+
+VALIDADORS.confirma = validaConfirma;
+connectaCamp("confirma", "input");
+
+// BOTONS MOSTRA / OCULTA CONTRASENYA
+
+let botonsMostra = document.querySelectorAll(".mostra");
+
+for (let i = 0; i < botonsMostra.length; i++) {
+  botonsMostra[i].addEventListener("click", function () {
+    let idDesti = this.getAttribute("data-target");
+    let inputDesti = document.getElementById(idDesti);
+
+    if (inputDesti.type === "password") {
+      inputDesti.type = "text";
+      this.textContent = "Oculta";
+    } else {
+      inputDesti.type = "password";
+      this.textContent = "Mostra";
+    }
+  });
+}
+
+// POLÍTICA DE PRIVACITAT
+
+function validaPrivacitat() {
+  let check = document.getElementById("privacitat");
+
+  if (!check.checked) {
+    return "Has d'acceptar la política de privacitat per continuar.";
+  }
+
+  return "";
+}
+
+VALIDADORS.privacitat = validaPrivacitat;
+connectaCamp("privacitat", "change");
+
+// BOTÓ ESBORRAR (RESET)
+
+let zonaResum = document.getElementById("resum");
+let llistaResum = document.getElementById("llista-resum");
+
+formulari.addEventListener("reset", function () {
+  campBloquejat = null;
+
+  for (let id in VALIDADORS) {
+    let camp = document.getElementById(id);
+    let zonaError = document.getElementById("error-" + id);
+    if (zonaError) zonaError.textContent = "";
+    if (camp) {
+      camp.classList.remove("valid");
+      camp.classList.remove("invalid");
+    }
+  }
+
+  let inputsClau = document.querySelectorAll('input[type="text"][id="pass"], input[type="text"][id="confirma"]');
+  for (let i = 0; i < inputsClau.length; i++) {
+    inputsClau[i].type = "password";
+  }
+  for (let i = 0; i < botonsMostra.length; i++) {
+    botonsMostra[i].textContent = "Mostra";
+  }
+
+  llistaResum.innerHTML = "";
+  zonaResum.hidden = true;
+
+  llistaComprovacio.innerHTML = "";
+  titolComprovacio.textContent = "";
+  zonaComprovacio.hidden = true;
+});
 
 
 
 
-
-
-
-//COMPROVACIÓ DE LES DADES (NOM I COGNOM)
+//COMPROVACIÓ DE LES DADES 
 
 let formulari = document.getElementById("formulari");
 let zonaComprovacio = document.getElementById("comprovacio");
