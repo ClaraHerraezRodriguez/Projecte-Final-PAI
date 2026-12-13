@@ -166,4 +166,3 @@ Fitxers de la web:
 - Revisar i netejar les dades del CSV (duplicats, noms repetits o inconsistències entre files).
 - Millorar els estils CSS i revisar l'accessibilitat.
 - Fer proves finals de la cerca amb diferents objectes, sinònims i escriptures.
-
