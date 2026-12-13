@@ -93,6 +93,20 @@ select {
   border-left: 5px solid green;
 }
 
+
+/* LLISTA DE COMPROVACIÓ: CORRECTE EN VERD, ERROR EN VERMELL */
+.amb-errors h2 {
+  color: red;
+}
+
+.ok {
+  color: green;
+}
+
+.ko {
+  color: red;
+}
+
 /* PANTALLES PETITES */
 @media (max-width: 480px) {
   body {

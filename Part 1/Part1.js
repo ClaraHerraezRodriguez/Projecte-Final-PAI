@@ -7,6 +7,13 @@ let botoEsborrar = document.getElementById("btn-esborrar");
 
 let campBloquejat = null;
 
+// ELEMENTS DEL FORMULARI I DE LES ZONES DE RESULTAT
+let formulari = document.getElementById("formulari");
+let zonaResum = document.getElementById("resum");
+let llistaResum = document.getElementById("llista-resum");
+let zonaComprovacio = document.getElementById("comprovacio");
+let titolComprovacio = document.getElementById("titol-comprovacio");
+let llistaComprovacio = document.getElementById("llista-comprovacio");
 
 function esDigit(c) {
   return c >= "0" && c <= "9";
@@ -253,6 +260,14 @@ function validaContrasenya() {
 VALIDADORS.pass = validaContrasenya;
 connectaCamp("pass", "input");
 
+
+// SI ES CANVIA LA CONTRASENYA I LA CONFIRMACIÓ JA ESTAVA ESCRITA, ES TORNA A COMPROVAR
+document.getElementById("pass").addEventListener("input", function () {
+  if (document.getElementById("confirma").value !== "") {
+    validaCamp("confirma");
+  }
+});
+
 // CONFIRMA LA CONTRASENYA
 
 function validaConfirma() {
@@ -308,9 +323,6 @@ connectaCamp("privacitat", "change");
 
 // BOTÓ ESBORRAR (RESET)
 
-let zonaResum = document.getElementById("resum");
-let llistaResum = document.getElementById("llista-resum");
-
 formulari.addEventListener("reset", function () {
   campBloquejat = null;
 
@@ -337,6 +349,7 @@ formulari.addEventListener("reset", function () {
 
   llistaComprovacio.innerHTML = "";
   titolComprovacio.textContent = "";
+  zonaComprovacio.classList.remove("amb-errors");
   zonaComprovacio.hidden = true;
 });
 
@@ -345,14 +358,36 @@ formulari.addEventListener("reset", function () {
 
 //COMPROVACIÓ DE LES DADES 
 
-let formulari = document.getElementById("formulari");
-let zonaComprovacio = document.getElementById("comprovacio");
-let titolComprovacio = document.getElementById("titol-comprovacio");
-let llistaComprovacio = document.getElementById("llista-comprovacio");
+function afegeixFilaResum(etiqueta, valor) {
+  let dt = document.createElement("dt");
+  dt.textContent = etiqueta;
+  let dd = document.createElement("dd");
+  dd.textContent = valor;
+  llistaResum.appendChild(dt);
+  llistaResum.appendChild(dd);
+}
+
+function mostraResum() {
+  let select = document.getElementById("edat");
+
+  llistaResum.innerHTML = "";
+  afegeixFilaResum("Nom i cognoms", document.getElementById("nom").value);
+  afegeixFilaResum("Rang d'edat", select.options[select.selectedIndex].textContent);
+  afegeixFilaResum("Codi postal", document.getElementById("cp").value);
+  afegeixFilaResum("Correu electrònic", document.getElementById("email").value);
+  afegeixFilaResum("Política de privacitat", "Acceptada");
+
+  zonaResum.hidden = false;
+}
+//COMPROVACIÓ DE LES DADES AL ENVIAR
 
 formulari.addEventListener("submit", function (e) {
   e.preventDefault();       
   campBloquejat = null;
+  
+ let campNom = document.getElementById("nom");
+  campNom.value = majusNom(campNom.value);
+
 
   llistaComprovacio.innerHTML = "";
   let totBe = true;
@@ -362,8 +397,8 @@ formulari.addEventListener("submit", function (e) {
     let missatge = VALIDADORS[id]();
     mostraEstat(id, missatge);
 
-    
     let nomCamp = document.querySelector('label[for="' + id + '"]').textContent;
+    if (id === "privacitat") nomCamp = "Política de privacitat";
 
     let li = document.createElement("li");
     if (missatge === "") {
@@ -380,14 +415,24 @@ formulari.addEventListener("submit", function (e) {
     llistaComprovacio.appendChild(li);
   }
 
-  
   if (totBe) {
-    titolComprovacio.textContent = "Tot correcte";
+    // Tot correcte: només es mostra el resum, sense la llista de comprovació
+    titolComprovacio.textContent = "";
+    llistaComprovacio.innerHTML = "";
+    zonaComprovacio.classList.remove("amb-errors");
+    zonaComprovacio.hidden = true;
+    mostraResum();
+    zonaResum.scrollIntoView({ behavior: "smooth", block: "nearest" });
     console.log("Formulari correcte");
   }
-   else {
+  else {
+    // Hi ha errors: es mostra la llista de comprovació i s'oculta el resum
     titolComprovacio.textContent = "Hi ha camps amb errors";
+    zonaComprovacio.classList.add("amb-errors");
+    zonaComprovacio.hidden = false;
+    llistaResum.innerHTML = "";
+    zonaResum.hidden = true;
+    zonaComprovacio.scrollIntoView({ behavior: "smooth", block: "nearest" });
     console.log("Formulari amb errors");
   }
-  zonaComprovacio.hidden = false;
 });
