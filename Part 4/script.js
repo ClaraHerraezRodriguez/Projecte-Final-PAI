@@ -1,15 +1,14 @@
 
-
 // INFORMACIÓ DE CADA CONTENIDOR QUE APAREIX A LA COLUMNA "CONTENIDOR" DEL CSV
 const CONTENIDORS = {
-  gris:        { nom: "Contenidor gris" },
-  groc:        { nom: "Contenidor groc" },
-  blau:        { nom: "Contenidor blau" },
-  verd:        { nom: "Contenidor verd" },
-  marro:       { nom: "Contenidor marró" },
-  deixalleria: { nom: "Deixalleria" },
-  roba:        { nom: "Contenidor de roba" },
-  farmacia:    { nom: "Farmàcia" }
+  gris:        { nom: "Contenidor gris",    icona: "🗑️", descripcio: "Rebuig" },
+  groc:        { nom: "Contenidor groc",    icona: "🧴", descripcio: "Envasos de plàstic i metall" },
+  blau:        { nom: "Contenidor blau",    icona: "📰", descripcio: "Paper i cartró" },
+  verd:        { nom: "Contenidor verd",    icona: "🍾", descripcio: "Envasos de vidre" },
+  marro:       { nom: "Contenidor marró",   icona: "🍂", descripcio: "Matèria orgànica" },
+  deixalleria: { nom: "Deixalleria",        icona: "♻️", descripcio: "Residus especials i voluminosos" },
+  roba:        { nom: "Contenidor de roba", icona: "👕", descripcio: "Roba i tèxtil" },
+  farmacia:    { nom: "Farmàcia",           icona: "💊", descripcio: "Medicaments" }
 };
 
 let residus = [];   // AQUÍ ES GUARDEN ELS OBJECTES LLEGITS DEL CSV
@@ -137,7 +136,7 @@ const campObjecte = document.getElementById("objecte");
 
 function creaTargeta(residu) {
   let targeta = document.createElement("article");
-  targeta.className = "targeta";
+  targeta.className = "targeta " + residu.contenidor;
 
   let nom = document.createElement("p");
   nom.className = "nom-objecte";
@@ -146,7 +145,7 @@ function creaTargeta(residu) {
   let info = CONTENIDORS[residu.contenidor];
   let insignia = document.createElement("span");
   insignia.className = "insignia " + residu.contenidor;
-  insignia.textContent = info ? info.nom : residu.contenidor;
+  insignia.textContent = info ? info.icona + " " + info.nom : residu.contenidor;
 
   targeta.append(nom, insignia);
 
@@ -215,31 +214,84 @@ function ompleSuggeriments() {
 function dadesCarregades(text) {
   residus = creaLlistaResidus(llegeixCSV(text));
   ompleSuggeriments();
-  missatgeEstat.textContent = "Dades carregades: " + residus.length + " objectes.";
-  document.getElementById("carrega-manual").hidden = true;
+  creaContenidors();
+  document.getElementById("comptador").textContent = residus.length + " objectes · " + Object.keys(CONTENIDORS).length + " contenidors";
+  missatgeEstat.textContent = "";
 }
 
 
+// ELS DADES ESTAN INTEGRADES A dades.js, PER AIXÒ NO CAL ADJUNTAR CAP FITXER
 function carregaCSV() {
-  fetch("residus.csv")
-    .then(function (resposta) {
-      if (!resposta.ok) throw new Error("No s'ha trobat residus.csv");
-      return resposta.text();
-    })
-    .then(dadesCarregades)
-    .catch(function () {
-      missatgeEstat.textContent = "No s'ha pogut llegir residus.csv automàticament. Selecciona'l a mà.";
-      document.getElementById("carrega-manual").hidden = false;
-    });
+  dadesCarregades(DADES_CSV);
 }
 
 
-document.getElementById("fitxer-csv").addEventListener("change", function (e) {
-  let fitxer = e.target.files[0];
-  if (!fitxer) return;
-  let lector = new FileReader();
-  lector.onload = function () { dadesCarregades(lector.result); };
-  lector.readAsText(fitxer, "UTF-8");
+// QUADRÍCULA DE CONTENIDORS: CADA UN ÉS UN BOTÓ QUE MOSTRA TOT EL QUE HI VA
+function creaContenidors() {
+  let graella = document.getElementById("llista-contenidors");
+  graella.replaceChildren();
+
+  for (let clau in CONTENIDORS) {
+    let info = CONTENIDORS[clau];
+    let total = residus.filter(function (r) { return r.contenidor === clau; }).length;
+
+    let boto = document.createElement("button");
+    boto.type = "button";
+    boto.className = "contenidor " + clau;
+    boto.dataset.contenidor = clau;
+
+    let icona = document.createElement("span");
+    icona.className = "icona";
+    icona.textContent = info.icona;
+
+    let nom = document.createElement("strong");
+    nom.textContent = info.nom;
+
+    let descripcio = document.createElement("span");
+    descripcio.className = "descripcio";
+    descripcio.textContent = info.descripcio + " · " + total;
+
+    boto.append(icona, nom, descripcio);
+    graella.appendChild(boto);
+  }
+}
+
+
+// MOSTRA TOTS ELS OBJECTES D'UN CONTENIDOR
+function mostraPerContenidor(clau) {
+  let llista = residus.filter(function (r) { return r.contenidor === clau; });
+  campObjecte.value = "";
+  zonaResultats.replaceChildren();
+  missatgeEstat.textContent = "";
+
+  let titol = document.createElement("h2");
+  titol.textContent = CONTENIDORS[clau].nom + ": " + llista.length + " objectes";
+
+  // LES TARGETES ES MOSTREN EN COLUMNES PERQUÈ LA LLISTA NO SIGUI TAN LLARGA
+  let columnes = document.createElement("div");
+  columnes.className = "columnes";
+  for (let i = 0; i < llista.length; i++) {
+    columnes.appendChild(creaTargeta(llista[i]));
+  }
+
+  zonaResultats.append(titol, columnes);
+  zonaResultats.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+
+document.getElementById("llista-contenidors").addEventListener("click", function (e) {
+  let boto = e.target.closest(".contenidor");
+  if (boto) mostraPerContenidor(boto.dataset.contenidor);
+});
+
+
+// EXEMPLES RÀPIDS: OMPLEN EL CAMP I FAN LA CERCA
+document.getElementById("exemples").addEventListener("click", function (e) {
+  let xip = e.target.closest(".xip");
+  if (!xip) return;
+  campObjecte.value = xip.textContent;
+  mostraResultats();
+  zonaResultats.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
 

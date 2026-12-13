@@ -8,37 +8,47 @@
 </head>
 <body>
   <header class="capcalera">
+    <p class="etiqueta">Guia de reciclatge</p>
     <h1>A quin contenidor va?</h1>
-    <p>Escriu un objecte i t'indiquem on has de llençar-lo.</p>
+    <p class="subtitol">Escriu un objecte i t'indiquem on has de llençar-lo.</p>
+    <p id="comptador" class="comptador"></p>
   </header>
 
   <main class="contingut">
     <form id="formulari-cerca" class="cerca" novalidate>
       <label for="objecte">Quin objecte vols llençar?</label>
       <div class="fila-cerca">
-        <input type="text" id="objecte" list="suggeriments"  placeholder="Per exemple: ampolla de vidre">
+        <input type="text" id="objecte" list="suggeriments" placeholder="Per exemple: ampolla de vidre" autocomplete="off">
         <button type="submit">Cerca</button>
       </div>
       <datalist id="suggeriments"></datalist>
     </form>
 
+    <p id="exemples" class="exemples">
+      <span>Prova amb:</span>
+      <button type="button" class="xip">ampolla de plàstic</button>
+      <button type="button" class="xip">pila</button>
+      <button type="button" class="xip">pell de plàtan</button>
+      <button type="button" class="xip">diari</button>
+      <button type="button" class="xip">samarreta</button>
+    </p>
+
     <p id="estat" class="estat" role="status">Carregant dades…</p>
 
-
-    
-    
-    <div id="carrega-manual" class="carrega-manual" hidden>
-      <label for="fitxer-csv">Selecciona el fitxer <code>residus.csv</code>:</label>
-      <input type="file" id="fitxer-csv" accept=".csv,text/csv">
-    </div>
-
     <section id="resultats" class="resultats"></section>
+
+    <section class="contenidors" aria-labelledby="titol-contenidors">
+      <h2 id="titol-contenidors">Els contenidors</h2>
+      <p class="intro-contenidors">Toca'n un per veure tot el que hi va.</p>
+      <div id="llista-contenidors" class="graella"></div>
+    </section>
   </main>
 
   <footer class="peu">
-    <p>Projecte PAI  Dades del fitxer <code>residus.csv</code></p>
+    <p>Projecte PAI · Grau de Gestió de Ciutats Intel·ligents i Sostenibles · UAB</p>
   </footer>
 
+  <script src="dades.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
