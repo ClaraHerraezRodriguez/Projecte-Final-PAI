@@ -8,40 +8,111 @@
 </head>
 <body>
   <header class="capcalera">
+    <nav class="menu" aria-label="Menú principal">
+      <a href="#cerca">🔎 Cerca</a>
+      <a href="#proposta">➕ Proposa un objecte</a>
+      <a href="#admin">🛠️ Administració <span id="menu-pendents" class="insignia-menu" hidden></span></a>
+    </nav>
     <p class="etiqueta">Guia de reciclatge</p>
     <h1>A quin contenidor va?</h1>
-    <p class="subtitol">Escriu un objecte i t'indiquem on has de llençar-lo.</p>
+    <p id="subtitol" class="subtitol">Escriu un objecte i t'indiquem on has de llençar-lo.</p>
     <p id="comptador" class="comptador"></p>
   </header>
 
   <main class="contingut">
-    <form id="formulari-cerca" class="cerca" novalidate>
-      <label for="objecte">Quin objecte vols llençar?</label>
-      <div class="fila-cerca">
-        <input type="text" id="objecte" list="suggeriments" placeholder="Per exemple: ampolla de vidre" autocomplete="off">
-        <button type="submit">Cerca</button>
-      </div>
-      <datalist id="suggeriments"></datalist>
-    </form>
 
-    <p id="exemples" class="exemples">
-      <span>Prova amb:</span>
-      <button type="button" class="xip">ampolla de plàstic</button>
-      <button type="button" class="xip">pila</button>
-      <button type="button" class="xip">pell de plàtan</button>
-      <button type="button" class="xip">diari</button>
-      <button type="button" class="xip">samarreta</button>
-    </p>
+    <!-- VISTA 1: CERCA (PANTALLA PRINCIPAL) -->
+    <section id="vista-cerca" class="vista">
+      <form id="formulari-cerca" class="cerca" novalidate>
+        <label for="objecte">Quin objecte vols llençar?</label>
+        <div class="fila-cerca">
+          <input type="text" id="objecte" list="suggeriments" placeholder="Per exemple: ampolla de vidre" autocomplete="off">
+          <button type="submit">Cerca</button>
+        </div>
+        <datalist id="suggeriments"></datalist>
+      </form>
 
-    <p id="estat" class="estat" role="status">Carregant dades…</p>
+      <p id="exemples" class="exemples">
+        <span>Prova amb:</span>
+        <button type="button" class="xip">ampolla de plàstic</button>
+        <button type="button" class="xip">pila</button>
+        <button type="button" class="xip">pell de plàtan</button>
+        <button type="button" class="xip">diari</button>
+        <button type="button" class="xip">samarreta</button>
+      </p>
 
-    <section id="resultats" class="resultats"></section>
+      <p id="estat" class="estat" role="status">Carregant dades…</p>
 
-    <section class="contenidors" aria-labelledby="titol-contenidors">
-      <h2 id="titol-contenidors">Els contenidors</h2>
-      <p class="intro-contenidors">Toca'n un per veure tot el que hi va.</p>
-      <div id="llista-contenidors" class="graella"></div>
+      <section id="resultats" class="resultats"></section>
+
+      <section class="contenidors" aria-labelledby="titol-contenidors">
+        <h2 id="titol-contenidors">Els contenidors</h2>
+        <p class="intro-contenidors">Toca'n un per veure tot el que hi va.</p>
+        <div id="llista-contenidors" class="graella"></div>
+      </section>
     </section>
+
+    <!-- VISTA 2: PROPOSTA D'UN OBJECTE NOU -->
+    <section id="vista-proposta" class="vista" hidden>
+      <form id="formulari-proposta" class="panell" novalidate>
+        <h2>Proposa un objecte nou</h2>
+        <p class="ajuda-form">No trobes un objecte? Digues-nos a quin contenidor va i un administrador revisarà la petició abans d'afegir-lo a la base de dades.</p>
+
+        <label for="p-objecte">Nom de l'objecte</label>
+        <input type="text" id="p-objecte" maxlength="60" autocomplete="off" placeholder="Per exemple: cassoleta d'alumini">
+
+        <label for="p-contenidor">A quin contenidor va?</label>
+        <select id="p-contenidor">
+          <option value="">Selecciona un contenidor</option>
+        </select>
+
+        <label for="p-nota">Nota (opcional)</label>
+        <input type="text" id="p-nota" maxlength="80" autocomplete="off" placeholder="Per exemple: neta i sense restes">
+
+        <label for="p-sinonims">Altres noms (opcional)</label>
+        <input type="text" id="p-sinonims" maxlength="120" autocomplete="off" placeholder="Separats per punt i coma: safata; cassola">
+
+        <p id="p-missatge" class="missatge" role="status"></p>
+
+        <div class="botons-form">
+          <button type="submit" class="boto primari">Envia la petició</button>
+          <button type="reset" class="boto secundari" id="p-esborra">Esborra</button>
+        </div>
+      </form>
+
+      <section class="panell" aria-labelledby="titol-estat-peticions">
+        <h2 id="titol-estat-peticions">Estat de les peticions</h2>
+        <ul id="llista-peticions" class="llista-peticions"></ul>
+      </section>
+    </section>
+
+    <!-- VISTA 3: ADMINISTRACIÓ -->
+    <section id="vista-admin" class="vista" hidden>
+      <section class="panell" aria-labelledby="titol-admin">
+        <h2 id="titol-admin">Administració</h2>
+        <p id="resum-admin" class="ajuda-form"></p>
+      </section>
+
+      <section class="panell" aria-labelledby="titol-pendents">
+        <h2 id="titol-pendents">Peticions pendents</h2>
+        <div id="llista-pendents"></div>
+      </section>
+
+      <section class="panell" aria-labelledby="titol-fitxers">
+        <h2 id="titol-fitxers">Actualitza els fitxers de dades</h2>
+        <p class="ajuda-form">Les peticions acceptades ja formen part de la base de dades d'aquest navegador. Per fer-les permanents, descarrega els fitxers actualitzats i substitueix els de la carpeta de la web (<code>residus.csv</code> i <code>dades.js</code>).</p>
+        <div class="botons-form">
+          <button type="button" class="boto primari" id="baixa-csv">Descarrega residus.csv</button>
+          <button type="button" class="boto primari" id="baixa-js">Descarrega dades.js</button>
+        </div>
+      </section>
+
+      <section class="panell" aria-labelledby="titol-historial">
+        <h2 id="titol-historial">Historial</h2>
+        <ul id="llista-historial" class="llista-peticions"></ul>
+      </section>
+    </section>
+
   </main>
 
   <footer class="peu">
@@ -50,5 +121,6 @@
 
   <script src="dades.js"></script>
   <script src="script.js"></script>
+  <script src="peticions.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ body {
 .capcalera {
   position: relative;
   overflow: hidden;
-  padding: 3.5rem 1rem 6rem;
+  padding: 2rem 1rem 6rem;
   text-align: center;
   color: white;
   background: linear-gradient(135deg, #0f5c2b 0%, #15803d 55%, #4ade80 130%);
@@ -281,6 +281,174 @@ body {
 .contenidor.roba        { background: var(--c-roba); }
 .contenidor.farmacia    { background: var(--c-farmacia); }
 
+/* MENÚ DE NAVEGACIÓ ENTRE PANTALLES */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.menu a {
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2rem;
+  transition: background 0.2s;
+}
+
+.menu a:hover { background: rgba(255, 255, 255, 0.3); }
+.menu a:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.menu a.activa { background: white; color: var(--accent-fosc); }
+
+/* NOMBRE DE PETICIONS PENDENTS */
+.insignia-menu {
+  display: inline-block;
+  min-width: 1.3rem;
+  margin-left: 0.25rem;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #1f2933;
+  background: var(--c-groc);
+  border-radius: 1rem;
+}
+
+.insignia-menu[hidden] { display: none; }
+
+/* PANELLS: TARGETES BLANQUES DE LES PANTALLES DE PROPOSTA I ADMINISTRACIÓ */
+.vista[hidden] { display: none; }
+
+.panell {
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: var(--ombra);
+}
+
+/* EL PRIMER PANELL SOBRESURT PER SOBRE DE LA CAPÇALERA, COM EL BUSCADOR */
+.vista > .panell:first-child {
+  position: relative;
+  z-index: 2;
+  margin-top: -3.5rem;
+}
+
+#vista-admin .panell { max-width: 56rem; }
+
+.panell h2 { margin: 0 0 0.25rem; font-size: 1.3rem; }
+.ajuda-form { margin: 0.25rem 0 0; color: var(--text-suau); font-size: 0.95rem; }
+
+.panell label { display: block; margin: 1rem 0 0.4rem; font-weight: 700; }
+
+.panell input[type="text"],
+.panell select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  background: white;
+  border: 2px solid var(--vora);
+  border-radius: 0.6rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.panell input:focus,
+.panell select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.18);
+}
+
+/* MISSATGE DEL FORMULARI: ERROR EN VERMELL, CORRECTE EN VERD */
+.missatge { min-height: 1.4rem; margin: 1rem 0 0; font-weight: 600; }
+.missatge.error { color: #b3261e; }
+.missatge.ok { color: var(--accent-fosc); }
+
+/* BOTONS DE FORMULARI */
+.botons-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+.boto {
+  padding: 0.7rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.boto:active { transform: scale(0.97); }
+.boto.primari { color: white; background: var(--accent); }
+.boto.primari:hover { background: var(--accent-fosc); }
+.boto.secundari { color: var(--text); background: white; border-color: var(--vora); }
+.boto.secundari:hover { background: var(--fons); }
+.boto.perill { color: #b3261e; background: #fdeceb; }
+.boto.perill:hover { background: #f9d6d3; }
+
+/* BOTÓ QUE APAREIX QUAN NO ES TROBA L'OBJECTE */
+.boto-enllac {
+  margin-top: 0.75rem;
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-fosc);
+  background: white;
+  border: 2px solid var(--accent);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.boto-enllac:hover { background: var(--accent); color: white; }
+
+/* LLISTES DE PETICIONS I ESTATS */
+.llista-peticions { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+
+.llista-peticions li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--vora);
+}
+
+.llista-peticions li:last-child { border-bottom: none; }
+.llista-buida { color: var(--text-suau); }
+.detall-peticio { margin: 0.15rem 0 0; color: var(--text-suau); font-size: 0.9rem; }
+
+.estat-peticio {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 2rem;
+}
+
+.estat-peticio.pendent { color: #92400e; background: #fef3c7; }
+.estat-peticio.acceptada { color: #14532d; background: #dcfce7; }
+.estat-peticio.rebutjada { color: #991b1b; background: #fee2e2; }
+
+/* FITXA D'UNA PETICIÓ PENDENT A L'ADMINISTRACIÓ */
+.peticio-admin {
+  margin-top: 0.75rem;
+  padding: 1rem 1.2rem;
+  background: var(--fons);
+  border-left: 5px solid var(--c-groc);
+  border-radius: 0.75rem;
+}
+
+.nom-peticio { font-size: 1.1rem; }
+.nom-peticio::first-letter { text-transform: uppercase; }
+
+.controls-peticio { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.controls-peticio select { flex: 1 1 12rem; padding: 0.6rem 0.8rem; font: inherit; border: 2px solid var(--vora); border-radius: 0.6rem; background: white; }
+
 /* PEU */
 .peu { padding: 1.5rem 1rem; text-align: center; color: var(--text-suau); font-size: 0.85rem; border-top: 1px solid var(--vora); }
 
@@ -291,7 +459,9 @@ body {
 
 /* PANTALLES PETITES */
 @media (max-width: 480px) {
-  .capcalera { padding: 2.5rem 1rem 5.5rem; }
+  .capcalera { padding: 1.5rem 1rem 5.5rem; }
   .fila-cerca { flex-direction: column; }
+  .menu a { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+  .botons-form .boto { flex: 1 1 100%; }
   .graella { grid-template-columns: repeat(2, 1fr); }
 }

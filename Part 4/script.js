@@ -197,12 +197,23 @@ function mostraResultats() {
     avis.className = "no-trobat";
     avis.textContent = "No hem trobat «" + consulta.trim() + "». Prova amb un altre nom o consulta la deixalleria.";
     zonaResultats.appendChild(avis);
+
+    // L'USUARI POT PROPOSAR L'OBJECTE PERQUÈ UN ADMINISTRADOR L'AFEGEIXI (VEGEU peticions.js)
+    let boto = document.createElement("button");
+    boto.type = "button";
+    boto.className = "boto-enllac";
+    boto.textContent = "➕ Proposa afegir «" + consulta.trim() + "» a la base de dades";
+    boto.addEventListener("click", function () {
+      obreProposta(consulta.trim());
+    });
+    zonaResultats.appendChild(boto);
   }
 }
 
 
 function ompleSuggeriments() {
   let datalist = document.getElementById("suggeriments");
+  datalist.replaceChildren();
   for (let i = 0; i < residus.length; i++) {
     let opcio = document.createElement("option");
     opcio.value = residus[i].objecte;
@@ -220,9 +231,76 @@ function dadesCarregades(text) {
 }
 
 
-// ELS DADES ESTAN INTEGRADES A dades.js, PER AIXÒ NO CAL ADJUNTAR CAP FITXER
+// PETICIONS D'OBJECTES NOUS
+// ES GUARDEN AL NAVEGADOR (localStorage). CADA PETICIÓ: { id, objecte, contenidor, nota, sinonims, estat, data }
+// ESTAT: "pendent", "acceptada" O "rebutjada"
+const CLAU_PETICIONS = "peticionsResidus";
+
+function llegeixPeticions() {
+  try {
+    let dades = JSON.parse(localStorage.getItem(CLAU_PETICIONS) || "[]");
+    return Array.isArray(dades) ? dades : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+// RETORNA false SI EL NAVEGADOR NO PERMET DESAR
+function desaPeticions(llista) {
+  try {
+    localStorage.setItem(CLAU_PETICIONS, JSON.stringify(llista));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// PREPARA UN CAMP PER A UNA FILA DE CSV: SI TÉ COMES, COMETES O SALTS DE LÍNIA, ES POSA ENTRE COMETES
+function campCSV(text) {
+  text = String(text || "");
+  if (text.includes(",") || text.includes('"') || text.includes("\n")) {
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  return text;
+}
+
+function filaCSV(peticio) {
+  return [peticio.objecte, peticio.contenidor, peticio.nota, peticio.sinonims].map(campCSV).join(",");
+}
+
+// FILES CSV DE LES PETICIONS ACCEPTADES QUE ENCARA NO SÓN A dades.js
+// (SI dades.js JA S'HA ACTUALITZAT, L'OBJECTE JA HI ÉS I ES SALTA PER NO DUPLICAR-LO)
+function textAprovades() {
+  let noms = new Set();
+  let files = llegeixCSV(DADES_CSV);
+  for (let i = 1; i < files.length; i++) {
+    noms.add(normalitza(files[i][0] || ""));
+  }
+
+  let text = "";
+  let peticions = llegeixPeticions();
+  for (let i = 0; i < peticions.length; i++) {
+    let p = peticions[i];
+    if (p.estat !== "acceptada") continue;
+
+    let clau = normalitza(p.objecte);
+    if (noms.has(clau)) continue;
+    noms.add(clau);
+    text += filaCSV(p) + "\n";
+  }
+  return text;
+}
+
+// TEXT COMPLET DEL CSV: LES DADES DE dades.js MÉS LES PETICIONS ACCEPTADES
+function csvActual() {
+  let base = DADES_CSV.endsWith("\n") ? DADES_CSV : DADES_CSV + "\n";
+  return base + textAprovades();
+}
+
+// LES DADES ESTAN INTEGRADES A dades.js, PER AIXÒ NO CAL ADJUNTAR CAP FITXER
+// S'HI AFEGEIXEN LES PETICIONS ACCEPTADES PER L'ADMINISTRADOR
 function carregaCSV() {
-  dadesCarregades(DADES_CSV);
+  dadesCarregades(csvActual());
 }
 
 
