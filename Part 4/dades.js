@@ -1008,4 +1008,7 @@ zanahoria,marro,restes de verdura,
 zapatillas,roba,en bon estat i lligades per parelles,
 zinc,deixalleria,metall,planxa de zinc
 zucchini,marro,restes de verdura,carbassonet
+monopatí,deixalleria,Monopatí de ferro,"Skate, patinet"
+xilòfon,deixalleria,,
+xancletes,gris,,flip flops
 `;

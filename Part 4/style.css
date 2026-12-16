@@ -332,8 +332,8 @@ body {
   box-shadow: var(--ombra);
 }
 
-/* EL PRIMER PANELL SOBRESURT PER SOBRE DE LA CAPÇALERA, COM EL BUSCADOR */
-.vista > .panell:first-child {
+/* EL PRIMER PANELL DE CADA PANTALLA SOBRESURT PER SOBRE DE LA CAPÇALERA, COM EL BUSCADOR */
+.panell.superior {
   position: relative;
   z-index: 2;
   margin-top: -3.5rem;
@@ -346,7 +346,7 @@ body {
 
 .panell label { display: block; margin: 1rem 0 0.4rem; font-weight: 700; }
 
-.panell input[type="text"],
+.panell input:not([type="checkbox"]),
 .panell select {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -364,12 +364,71 @@ body {
   box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.18);
 }
 
+/* CAMPS DELS FORMULARIS D'ACCÉS (MATEIXA ESTRUCTURA QUE LA PART 1) */
+.camp { margin-top: 0.25rem; }
+.camp .error { min-height: 1.1rem; margin: 0.3rem 0 0; color: #b3261e; font-size: 0.85rem; }
+.camp .ajuda { margin: 0.4rem 0 0; color: var(--text-suau); font-size: 0.82rem; }
+
+/* CAMP AMB ERROR: VORA I FONS VERMELL. CAMP CORRECTE: VORA VERDA */
+.panell input.invalid,
+.panell select.invalid { border-color: #b3261e; background: #fff5f5; }
+.panell input.valid,
+.panell select.valid { border-color: var(--accent); }
+
+/* CONTRASENYA AMB EL BOTÓ MOSTRA / OCULTA AL COSTAT */
+.fila-clau { display: flex; gap: 0.5rem; }
+.fila-clau input { flex: 1; }
+
+.mostra {
+  min-width: 5.5rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--fons);
+  border: 2px solid var(--vora);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.mostra:hover { background: #e3ece6; }
+
+/* CHECKBOX DE PRIVACITAT: CASELLA I TEXT EN LÍNIA */
+.panell .camp-check label { display: inline; margin: 0; font-weight: normal; }
+.camp-check input { margin-right: 0.4rem; }
+
+/* PESTANYES INICIA SESSIÓ / CREA UN COMPTE */
+.pestanyes { display: flex; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+
+.pestanya {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text-suau);
+  background: var(--fons);
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pestanya:hover { background: #e3ece6; }
+.pestanya.activa { color: var(--accent-fosc); background: white; border-color: var(--accent); }
+.pestanya:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* BARRA AMB EL NOM DE L'USUARI I EL BOTÓ DE TANCAR SESSIÓ */
+.fila-sessio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.fila-sessio h2 { margin: 0; }
+.salutacio { margin: 0; font-size: 1.2rem; font-weight: 700; }
+
 /* MISSATGE DEL FORMULARI: ERROR EN VERMELL, CORRECTE EN VERD */
 .missatge { min-height: 1.4rem; margin: 1rem 0 0; font-weight: 600; }
 .missatge.error { color: #b3261e; }
 .missatge.ok { color: var(--accent-fosc); }
 
 /* BOTONS DE FORMULARI */
+.espai-superior { margin-top: 1.25rem; }
 .botons-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 
 .boto {

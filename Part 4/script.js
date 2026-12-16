@@ -1,4 +1,5 @@
 
+
 // INFORMACIÓ DE CADA CONTENIDOR QUE APAREIX A LA COLUMNA "CONTENIDOR" DEL CSV
 const CONTENIDORS = {
   gris:        { nom: "Contenidor gris",    icona: "🗑️", descripcio: "Rebuig" },
@@ -198,7 +199,7 @@ function mostraResultats() {
     avis.textContent = "No hem trobat «" + consulta.trim() + "». Prova amb un altre nom o consulta la deixalleria.";
     zonaResultats.appendChild(avis);
 
-    // L'USUARI POT PROPOSAR L'OBJECTE PERQUÈ UN ADMINISTRADOR L'AFEGEIXI (VEGEU peticions.js)
+    // L'USUARI POT PROPOSAR L'OBJECTE PERQUÈ UN ADMINISTRADOR L'AFEGEIXI (VEGEU peticions-i-sessio.js)
     let boto = document.createElement("button");
     boto.type = "button";
     boto.className = "boto-enllac";
@@ -296,6 +297,7 @@ function csvActual() {
   let base = DADES_CSV.endsWith("\n") ? DADES_CSV : DADES_CSV + "\n";
   return base + textAprovades();
 }
+
 
 // LES DADES ESTAN INTEGRADES A dades.js, PER AIXÒ NO CAL ADJUNTAR CAP FITXER
 // S'HI AFEGEIXEN LES PETICIONS ACCEPTADES PER L'ADMINISTRADOR

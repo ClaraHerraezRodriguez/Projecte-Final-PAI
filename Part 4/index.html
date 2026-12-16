@@ -52,65 +52,194 @@
       </section>
     </section>
 
-    <!-- VISTA 2: PROPOSTA D'UN OBJECTE NOU -->
+    <!-- VISTA 2: PROPOSTA D'UN OBJECTE NOU (CAL TENIR COMPTE) -->
     <section id="vista-proposta" class="vista" hidden>
-      <form id="formulari-proposta" class="panell" novalidate>
-        <h2>Proposa un objecte nou</h2>
-        <p class="ajuda-form">No trobes un objecte? Digues-nos a quin contenidor va i un administrador revisarà la petició abans d'afegir-lo a la base de dades.</p>
 
-        <label for="p-objecte">Nom de l'objecte</label>
-        <input type="text" id="p-objecte" maxlength="60" autocomplete="off" placeholder="Per exemple: cassoleta d'alumini">
+      <!-- ACCÉS: INICI DE SESSIÓ O REGISTRE -->
+      <div id="acces-usuari">
+        <section class="panell superior" aria-labelledby="titol-acces">
+          <h2 id="titol-acces">Accedeix per proposar un objecte</h2>
+          <p class="ajuda-form">Per enviar una petició i veure'n l'estat cal tenir un compte.</p>
 
-        <label for="p-contenidor">A quin contenidor va?</label>
-        <select id="p-contenidor">
-          <option value="">Selecciona un contenidor</option>
-        </select>
+          <div class="pestanyes" role="tablist">
+            <button type="button" role="tab" class="pestanya activa" data-pestanya="entra" aria-selected="true">Inicia sessió</button>
+            <button type="button" role="tab" class="pestanya" data-pestanya="registre" aria-selected="false">Crea un compte</button>
+          </div>
 
-        <label for="p-nota">Nota (opcional)</label>
-        <input type="text" id="p-nota" maxlength="80" autocomplete="off" placeholder="Per exemple: neta i sense restes">
+          <form id="formulari-entra" novalidate>
+            <div class="camp">
+              <label for="e-correu">Correu electrònic</label>
+              <input type="text" id="e-correu" autocomplete="email">
+              <p class="error" aria-live="polite" id="error-e-correu"></p>
+            </div>
 
-        <label for="p-sinonims">Altres noms (opcional)</label>
-        <input type="text" id="p-sinonims" maxlength="120" autocomplete="off" placeholder="Separats per punt i coma: safata; cassola">
+            <div class="camp">
+              <label for="e-pass">Contrasenya</label>
+              <div class="fila-clau">
+                <input type="password" id="e-pass" autocomplete="current-password">
+                <button type="button" class="mostra" data-target="e-pass">Mostra</button>
+              </div>
+              <p class="error" aria-live="polite" id="error-e-pass"></p>
+            </div>
 
-        <p id="p-missatge" class="missatge" role="status"></p>
+            <p id="e-missatge" class="missatge" role="status"></p>
+            <div class="botons-form">
+              <button type="submit" class="boto primari">Inicia sessió</button>
+            </div>
+          </form>
 
-        <div class="botons-form">
-          <button type="submit" class="boto primari">Envia la petició</button>
-          <button type="reset" class="boto secundari" id="p-esborra">Esborra</button>
-        </div>
-      </form>
+          <form id="formulari-registre" novalidate hidden>
+            <div class="camp">
+              <label for="r-nom">Nom i cognoms</label>
+              <input type="text" id="r-nom" autocomplete="name">
+              <p class="error" aria-live="polite" id="error-r-nom"></p>
+            </div>
 
-      <section class="panell" aria-labelledby="titol-estat-peticions">
-        <h2 id="titol-estat-peticions">Estat de les peticions</h2>
-        <ul id="llista-peticions" class="llista-peticions"></ul>
-      </section>
+            <div class="camp">
+              <label for="r-correu">Correu electrònic</label>
+              <input type="text" id="r-correu" autocomplete="email">
+              <p class="error" aria-live="polite" id="error-r-correu"></p>
+            </div>
+
+            <div class="camp">
+              <label for="r-pass">Contrasenya</label>
+              <div class="fila-clau">
+                <input type="password" id="r-pass" autocomplete="new-password">
+                <button type="button" class="mostra" data-target="r-pass">Mostra</button>
+              </div>
+              <p class="ajuda">Mínim 8 caràcters, amb una majúscula, una minúscula, dos dígits i un signe especial (! @ # $ % &amp; ?).</p>
+              <p class="error" aria-live="polite" id="error-r-pass"></p>
+            </div>
+
+            <div class="camp">
+              <label for="r-confirma">Confirma la contrasenya</label>
+              <div class="fila-clau">
+                <input type="password" id="r-confirma" autocomplete="new-password">
+                <button type="button" class="mostra" data-target="r-confirma">Mostra</button>
+              </div>
+              <p class="error" aria-live="polite" id="error-r-confirma"></p>
+            </div>
+
+            <div class="camp camp-check">
+              <input type="checkbox" id="r-privacitat">
+              <label for="r-privacitat">He llegit i accepto la política de privacitat.</label>
+              <p class="error" aria-live="polite" id="error-r-privacitat"></p>
+            </div>
+
+            <p id="r-missatge" class="missatge" role="status"></p>
+            <div class="botons-form">
+              <button type="submit" class="boto primari">Crea el compte</button>
+              <button type="reset" class="boto secundari">Esborra</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ZONA D'USUARI: PROPOSTA I ESTAT DE LES PETICIONS PRÒPIES -->
+      <div id="zona-proposta" hidden>
+        <section class="panell superior fila-sessio" aria-label="Sessió d'usuari">
+          <p id="salutacio" class="salutacio"></p>
+          <button type="button" class="boto secundari" id="surt-usuari">Tanca la sessió</button>
+        </section>
+
+        <form id="formulari-proposta" class="panell" novalidate>
+          <h2>Proposa un objecte nou</h2>
+          <p class="ajuda-form">No trobes un objecte? Digues-nos a quin contenidor va i un administrador revisarà la petició abans d'afegir-lo a la base de dades.</p>
+
+          <label for="p-objecte">Nom de l'objecte</label>
+          <input type="text" id="p-objecte" maxlength="60" autocomplete="off" placeholder="Per exemple: cassoleta d'alumini">
+
+          <label for="p-contenidor">A quin contenidor va?</label>
+          <select id="p-contenidor">
+            <option value="">Selecciona un contenidor</option>
+          </select>
+
+          <label for="p-nota">Nota (opcional)</label>
+          <input type="text" id="p-nota" maxlength="80" autocomplete="off" placeholder="Per exemple: neta i sense restes">
+
+          <label for="p-sinonims">Altres noms (opcional)</label>
+          <input type="text" id="p-sinonims" maxlength="120" autocomplete="off" placeholder="Separats per punt i coma: safata; cassola">
+
+          <p id="p-missatge" class="missatge" role="status"></p>
+
+          <div class="botons-form">
+            <button type="submit" class="boto primari">Envia la petició</button>
+            <button type="reset" class="boto secundari" id="p-esborra">Esborra</button>
+          </div>
+        </form>
+
+        <section class="panell" aria-labelledby="titol-estat-peticions">
+          <h2 id="titol-estat-peticions">Les meves peticions</h2>
+          <ul id="llista-peticions" class="llista-peticions"></ul>
+        </section>
+      </div>
     </section>
 
-    <!-- VISTA 3: ADMINISTRACIÓ -->
+    <!-- VISTA 3: ADMINISTRACIÓ (CAL INICIAR SESSIÓ COM A ADMINISTRADOR) -->
     <section id="vista-admin" class="vista" hidden>
-      <section class="panell" aria-labelledby="titol-admin">
-        <h2 id="titol-admin">Administració</h2>
-        <p id="resum-admin" class="ajuda-form"></p>
-      </section>
 
-      <section class="panell" aria-labelledby="titol-pendents">
-        <h2 id="titol-pendents">Peticions pendents</h2>
-        <div id="llista-pendents"></div>
-      </section>
+      <div id="acces-admin">
+        <section class="panell superior" aria-labelledby="titol-acces-admin">
+          <h2 id="titol-acces-admin">Accés d'administrador</h2>
+          <p class="ajuda-form">Només els administradors poden revisar les peticions.</p>
 
-      <section class="panell" aria-labelledby="titol-fitxers">
-        <h2 id="titol-fitxers">Actualitza els fitxers de dades</h2>
-        <p class="ajuda-form">Les peticions acceptades ja formen part de la base de dades d'aquest navegador. Per fer-les permanents, descarrega els fitxers actualitzats i substitueix els de la carpeta de la web (<code>residus.csv</code> i <code>dades.js</code>).</p>
-        <div class="botons-form">
-          <button type="button" class="boto primari" id="baixa-csv">Descarrega residus.csv</button>
-          <button type="button" class="boto primari" id="baixa-js">Descarrega dades.js</button>
-        </div>
-      </section>
+          <form id="formulari-admin" novalidate>
+            <div class="camp">
+              <label for="a-usuari">Usuari</label>
+              <input type="text" id="a-usuari" autocomplete="username">
+              <p class="error" aria-live="polite" id="error-a-usuari"></p>
+            </div>
 
-      <section class="panell" aria-labelledby="titol-historial">
-        <h2 id="titol-historial">Historial</h2>
-        <ul id="llista-historial" class="llista-peticions"></ul>
-      </section>
+            <div class="camp">
+              <label for="a-pass">Contrasenya</label>
+              <div class="fila-clau">
+                <input type="password" id="a-pass" autocomplete="current-password">
+                <button type="button" class="mostra" data-target="a-pass">Mostra</button>
+              </div>
+              <p class="error" aria-live="polite" id="error-a-pass"></p>
+            </div>
+
+            <p id="a-missatge" class="missatge" role="status"></p>
+            <div class="botons-form">
+              <button type="submit" class="boto primari">Entra</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div id="zona-admin" hidden>
+        <section class="panell superior" aria-labelledby="titol-admin">
+          <div class="fila-sessio">
+            <h2 id="titol-admin">Administració</h2>
+            <button type="button" class="boto secundari" id="surt-admin">Tanca la sessió</button>
+          </div>
+          <p id="resum-admin" class="ajuda-form"></p>
+        </section>
+
+        <section class="panell" aria-labelledby="titol-pendents">
+          <h2 id="titol-pendents">Peticions pendents</h2>
+          <div id="llista-pendents"></div>
+        </section>
+
+        <section class="panell" aria-labelledby="titol-fitxers">
+          <h2 id="titol-fitxers">Actualitza els fitxers de dades</h2>
+          <p class="ajuda-form">Connecta una vegada la carpeta de la web i, cada cop que acceptis una petició, es desaran sols <code>dades.js</code> i <code>residus.csv</code>. Funciona amb Chrome i Edge.</p>
+          <p id="estat-fitxers" class="missatge" role="status"></p>
+          <div class="botons-form">
+            <button type="button" class="boto primari" id="connecta-carpeta">Connecta la carpeta de la web</button>
+          </div>
+          <p class="ajuda-form espai-superior">Si el teu navegador no ho permet, descarrega els fitxers i substitueix els de la carpeta:</p>
+          <div class="botons-form">
+            <button type="button" class="boto secundari" id="baixa-csv">Descarrega residus.csv</button>
+            <button type="button" class="boto secundari" id="baixa-js">Descarrega dades.js</button>
+          </div>
+        </section>
+
+        <section class="panell" aria-labelledby="titol-historial">
+          <h2 id="titol-historial">Historial</h2>
+          <ul id="llista-historial" class="llista-peticions"></ul>
+        </section>
+      </div>
     </section>
 
   </main>
@@ -121,6 +250,6 @@
 
   <script src="dades.js"></script>
   <script src="script.js"></script>
-  <script src="peticions.js"></script>
+  <script src="peticions-i-sessio.js"></script>
 </body>
 </html>
