@@ -17,11 +17,12 @@ Programació d'Aplicacions a Internet (Grau de Gestió de Ciutats Intel·ligents
 |---|---|---|
 | 1 | Formulari i validacions amb JavaScript | Acabada |
 | 2 | Anàlisi de dades obertes d'accidents de Barcelona | Acabada |
-| 3 | Web amb WordPress.com | En procés |
-| 4 | Web amb HTML, CSS i JavaScript | En procés |
+| 3 | Web amb WordPress.com | Acabada |
+| 4 | Web amb HTML, CSS i JavaScript | Acabada |
  
 ## Enllaços
  
+- Repositori GitHub: <https://github.com/ClaraHerraezRodriguez/Projecte-Final-PAI>
 - Web WordPress.com (Part 3): <https://onhohedellencar.wordpress.com/>
  
 ## Com executar la pràctica i on és cada part
@@ -33,7 +34,7 @@ No cal servidor, base de dades ni instal·lar res: n'hi ha prou amb descarregar 
 | 1 | `Part 1/` | `Part1.html`, `Part1.css`, `Part1.js` | Obrir `Part1.html`. |
 | 2 | `Part 2/projecte-final-pai-main/` | `index.html`, `js/estudiants.js`, `css/estudiants.css` | Obrir `index.html`, carregar el CSV de 2025 i prémer cada exercici del menú. |
 | 3 | WordPress.com | <https://onhohedellencar.wordpress.com/> | Consultar l'enllaç de la web. |
-| 4 | `Part 4/` | `index.html`, `style.css`, `script.js`, `dades.js`, `residus.csv` | Obrir `index.html`. |
+| 4 | `Part 4/` | `index.html`, `style.css`, `script.js`, `peticions-i-sessio.js`, `dades.js`, `residus.csv` | Obrir `index.html`. |
  
 - **Part 2:** cal descarregar el CSV de 2025 d'Open Data BCN (*Accidents segons causa conductor*) i seleccionar-lo a la pàgina. El fitxer no s'inclou al repositori.
 - **Part 4:** les dades estan integrades a `dades.js`, de manera que no cal carregar cap fitxer.
@@ -100,42 +101,39 @@ Amb el CSV de 2025 els resultats són: **8072** registres, **dimecres** com a di
  
 ## Part 3  Web amb WordPress.com
  
-**Estat: en procés.**
- 
+**Estat: acabada.**
+
 - Web WordPress.com: <https://onhohedellencar.wordpress.com/>
- 
+
 ### Què funciona
- 
-- Hem creat el **domini** de la web a WordPress.com.
- 
-### Què queda pendent
- 
-- Completar la web: triar el tema, crear les pàgines i el menú, i publicar el contingut.
-- Crear almenys dues categories i tres entrades amb text i imatges.
-- Revisar el disseny i l'accessibilitat un cop hi hagi contingut.
- 
+
+- Lloc amb pla i tema gratuïts (Twenty Twenty-Four), amb títol i aspecte personalitzats.
+- Pàgines amb contingut (Inici, Guia de contenidors i El projecte) i menú de navegació.
+- Categories per tipus de residu i entrades amb text i imatges.
+
 ---
  
 ## Part 4  Web amb HTML, CSS i JavaScript
  
-**Estat: en procés.** Fitxers: `Part 4/`.
+**Estat: acabada.** Fitxers: `Part 4/`.
  
 ### Descripció de la web
  
-Hem creat una guia de reciclatge anomenada **«A quin contenidor va?»**. L'usuari escriu el nom d'un objecte (per exemple, «ampolla de vidre») i la web li indica a quin contenidor ha de llençar-lo, amb una nota aclaridora quan cal.
+Hem creat una guia de reciclatge anomenada **«A quin contenidor va?»**, una sola pàgina amb tres pantalles (cerca, proposta d'objectes i administració) navegables des d'un menú. L'usuari escriu el nom d'un objecte (per exemple, «ampolla de vidre») i la web li indica a quin contenidor ha de llençar-lo, amb una nota aclaridora quan cal.
  
 Fitxers de la web:
  
 - `index.html`: estructura de la pàgina.
 - `style.css`: estils.
 - `script.js`: lògica de la cerca i dels contenidors.
+- `peticions-i-sessio.js`: comptes, sessió, peticions i administració.
 - `dades.js`: base de dades integrada (el contingut del CSV dins d'una constant `DADES_CSV`).
 - `residus.csv`: font de les dades, amb les columnes `objecte`, `contenidor`, `nota` i `sinonims`.
  
 ### Què funciona
  
 - **Base de dades integrada:** les dades es carreguen des de `dades.js`, de manera que no cal adjuntar cap fitxer i la web funciona en obrir l'`index.html` en local.
-- **1006 objectes:** la base de dades és la fusió de dues llistes d'objectes, sense duplicats, més objectes afegits perquè hi hagi com a mínim un objecte per a **cada lletra de la A a la Z**.
+- **1009 objectes:** la base de dades és la fusió de dues llistes d'objectes, sense duplicats, més objectes afegits perquè hi hagi com a mínim un objecte per a **cada lletra de la A a la Z**.
 - **Cerca tolerant:** `normalitza()` passa el text a minúscules, treu els accents i unifica els apòstrofs. També es poden fer servir els **sinònims** de la columna `sinonims`.
 - **Resultats en dos grups:** `cercaObjecte()` separa les coincidències **exactes** de les **semblants**.
 - **Targetes de resultat:** nom de l'objecte, insígnia amb el color i la icona del contenidor, i la nota si en té.
@@ -143,12 +141,6 @@ Fitxers de la web:
 - **Exemples ràpids:** botons («pila», «diari»…) que omplen el camp i fan la cerca.
 - **Quadrícula de contenidors:** vuit botons amb icona, descripció i nombre d'objectes. En prémer-ne un es mostren tots els objectes d'aquell contenidor, en columnes que s'adapten a l'ample de la pantalla (de 2 al mòbil fins a 7 a pantalles grans).
 - **Missatges per a l'usuari:** avisos quan el camp està buit, quan encara no hi ha dades i quan no es troba cap resultat.
+- **Proposta d'objectes:** els usuaris registrats proposen objectes nous i un administrador els accepta o rebutja; en acceptar-los entren a la base de dades. Les contrasenyes es guarden amb hash PBKDF2, mai en text pla.
 - **Disseny:** capçalera amb degradat, buscador en targeta, targetes amb vora de color, animacions suaus i disseny adaptable a mòbil.
- 
-### Què queda pendent
- 
-- Ampliar la web amb més pàgines o seccions navegables i un menú, amb continguts coherents amb la versió de WordPress.com (l'enunciat en demana almenys tres).
-- Revisar les dades: comprovar que el contenidor de cada objecte és correcte (sobretot els afegits manualment) i els sinònims repetits entre objectes.
-- Revisar l'accessibilitat i fer proves finals de la cerca amb diferents objectes, sinònims i escriptures.
-- Mantenir `residus.csv` i `dades.js` iguals si es modifica alguna dada.
  
